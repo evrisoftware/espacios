@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: espacios
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/espacios}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+espacios:
+  security:
+    jwt:
+      secret: ${ESPACIOS_SECURITY_JWT_SECRET:zQ3hN9mK2pP4rS7vX5wZ8bA1cE3fG6hJ9kL2mN5pQ8rT1uX4vW7yZ2bE5fG8hJkLmNpQrStUvWxYz0123456789}
+      expirationMs: 86400000
